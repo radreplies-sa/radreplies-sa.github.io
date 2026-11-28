@@ -1,0 +1,34 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اطلب الآن</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1 id="shop">المتجر</h1><small>اختر منتجاتك وأرسل طلبك عبر واتساب</small></header>
+<main id="app"></main>
+<script src="common.js"></script>
+<script>
+let C=null,cart={};
+const P=v=>v*(C.r>0?C.r:1),CU=()=>C.c;
+try{C=dec(location.hash.replace(/^#c=/,''))}catch(e){}
+const app=document.getElementById('app');
+if(!C||!C.i){app.innerHTML='<div class="card">الرابط غير صحيح. اطلب من البائع رابط المتجر من جديد.</div>'}
+else{document.getElementById('shop').textContent=C.n;document.title=C.n;draw()}
+function draw(){
+ let h='';C.i.forEach(p=>{const [id,name,price,st]=p,q=cart[id]||0;
+  h+=`<div class="card row"><div><b>${esc(name)}</b><br><span class="muted">${st<=0?'غير متوفر':'متوفر'}</span></div>
+  <div class="qty"><button onclick="ch('${id}',-1)" aria-label="إنقاص">−</button><b id="q${id}">${q}</b><button onclick="ch('${id}',1)" ${st<=0?'disabled':''} aria-label="زيادة">+</button></div></div>`});
+ h+=`<div class="card"><label>اسمك</label><input id="nm" autocomplete="name"><label>رقم جوالك (اختياري)</label><input id="ph" inputmode="tel">
+ <label>ملاحظات أو عنوان التوصيل</label><textarea id="nt" rows="2"></textarea></div>
+ 
+ <button class="alt" style="width:100%;padding:14px" onclick="send()">إرسال الطلب عبر واتساب</button>
+ <p class="muted">سيفتح واتساب برسالة جاهزة. يحدد لك البائع السعر وطريقة الدفع في محادثة خاصة بعد التواصل.</p>`;
+ app.innerHTML=h;}
+function ch(id,d){const p=C.i.find(x=>x[0]===id);let q=(cart[id]||0)+d;q=Math.max(0,Math.min(q,p[3]>0?p[3]:0));cart[id]=q;document.getElementById('q'+id).textContent=q}
+function total(){return C.i.reduce((s,p)=>s+(cart[p[0]]||0)*p[2],0)}
+
+function send(){
+ const items=C.i.filter(p=>cart[p[0]]>0);if(!items.length){alert('اختر منتجاً واحداً على الأقل');return}
+ const nm=document.getElementById('nm').value.trim();if(!nm){alert('اكتب اسمك');return}
+ const ph=document.getElementById('ph').value.trim(),nt=document.getElementById('nt').value.trim();
+ const o={n:nm,p:ph,t:nt,i:items.map(p=>[p[0],cart[p[0]]])};o.u=C.c;o.r=C.r>0?C.r:1;
+ let m=`طلب جديد من ${nm}\n`;items.forEach(p=>m+=`- ${p[1]} × ${cart[p[0]]} \n`);
+ if(ph)m+=`جوالي: ${ph}\n`;if(nt)m+=`ملاحظات: ${nt}\n`;m+=`\n#ORD:${enc(o)}`;
+ const url='https://wa.me/'+(C.ph||'').replace(/\D/g,'')+'?text='+encodeURIComponent(m);
+ window.__lastMsg=m;window.open(url,'_blank')}
+</script></body></html>
