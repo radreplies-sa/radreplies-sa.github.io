@@ -1,0 +1,35 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>صفحة تُعدّل من جدول | نموذج من رَدّ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif;background:#faf8f4;color:#13213b;line-height:1.9}a{text-decoration:none}
+.hero{padding:90px 22px;text-align:center;color:#fff;background:linear-gradient(135deg,#0f1b33,#1d3560)}
+.tag{display:inline-block;border:1px solid #f2b028;color:#f2b028;padding:3px 16px;border-radius:30px;font-size:14px;margin-bottom:14px}
+h1{font-size:clamp(28px,5vw,48px);margin:0 0 10px;line-height:1.45}.hero p{max-width:600px;margin:0 auto 24px;font-size:18px;color:#e3e9f3}
+.btn{display:inline-block;background:#f2b028;color:#10203a;padding:14px 34px;border-radius:40px;font-weight:800}
+.w{max-width:1000px;margin:auto;padding:60px 20px}h2{text-align:center;font-size:30px;margin:0 0 20px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.s{background:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 28px rgba(19,33,59,.07);display:flex;flex-direction:column}
+.s h3{margin:0 0 4px;font-size:19px}.s p{margin:0 0 14px;color:#5a6a85;flex:1}.pr{color:#8a6a1a;font-weight:700;margin-bottom:10px}
+.o{text-align:center;border:1px solid #13213b;color:#13213b;padding:9px;border-radius:12px;font-weight:700}.o:hover{background:#13213b;color:#fff}
+.ft{text-align:center;color:#6b7a94;font-size:13px;padding:22px}
+.fl{position:fixed;bottom:16px;left:16px;background:#25d366;color:#fff;padding:12px 22px;border-radius:40px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#er{display:none;text-align:center;padding:30px;color:#a33}
+</style></head><body>
+<header class="hero"><span class="tag" id="tg">نموذج</span><h1 id="h">...</h1><p id="d"></p><a class="btn" id="cta" href="#">اطلب عبر واتساب</a></header>
+<section class="w"><h2>خدماتنا</h2><div class="g" id="g"></div><div id="er">تعذر قراءة الجدول. تأكد أن الجدول مشارك للقراءة عبر الرابط.</div></section>
+<footer class="ft">صفحة نموذجية من رَدّ. المحتوى هنا يُقرأ من جدول Google يملكه صاحب النشاط ويعدّله بنفسه.</footer>
+<a class="fl" id="fl" href="#">واتساب</a>
+<script>
+var SID=(new URLSearchParams(location.search)).get('sheet')||'1Fu1gycHg5FFYjw7bxJjk43QGZMnIhJUDgjyEM-bbQ0I';
+function load(sheet,cb){var n='cb'+Math.random().toString(36).slice(2);window[n]=function(r){cb(r.table.rows.map(function(x){return x.c.map(function(c){return c&&c.v!=null?String(c.v):''})}))};
+var s=document.createElement('script');s.src='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:json;responseHandler:'+n+'&headers=1&sheet='+encodeURIComponent(sheet)+'&_='+Date.now();s.onerror=function(){document.getElementById('er').style.display='block'};document.body.appendChild(s)}
+function esc(t){var e=document.createElement('div');e.textContent=t;return e.innerHTML}
+load('الإعدادات',function(r){var m={};r.forEach(function(x){m[x[0]]=x[1]});
+var name=m['اسم النشاط']||'';var num=(m['رقم الواتساب (بدون + وبدون صفر)']||'').replace(/\D/g,'');
+document.getElementById('h').textContent=m['العنوان الرئيسي']||name;document.getElementById('d').textContent=m['وصف قصير']||'';document.getElementById('tg').textContent='نموذج: '+name;
+var u='https://wa.me/'+num+'?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار عن خدماتكم');
+document.getElementById('cta').href=u;document.getElementById('fl').href=u;window.WA=num});
+load('الخدمات',function(r){var h='';r.forEach(function(x){if(!x[0]||(x[3]||'').trim()!=='نعم')return;
+var u='https://wa.me/'+(window.WA||'')+'?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار عن: '+x[0]);
+h+='<div class="s"><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p>'+(x[2]?'<div class="pr">السعر: '+esc(x[2])+'</div>':'')+'<a class="o" href="'+u+'">اطلب هذه الخدمة</a></div>'});
+document.getElementById('g').innerHTML=h});
+</script></body></html>
