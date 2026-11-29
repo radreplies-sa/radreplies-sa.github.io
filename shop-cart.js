@@ -40,7 +40,7 @@ $('#gl').onclick=function(){var s=$('#gs');if(!navigator.geolocation){s.textCont
 $('#go').onclick=send}
 function send(){var n=$('#f_n').value.trim(),t=$('#f_t').value.trim(),h=$('#f_h').value.trim(),a=$('#f_a').value.trim(),o=$('#f_o').value.trim(),d=document.querySelector('input[name=f_d]:checked').value,er=$('#er');
 if(!n){er.textContent='اكتب اسمك.';return}if(t.replace(/\D/g,'').length<9){er.textContent='اكتب رقم جوال صحيح.';return}if(d==='d'&&!a&&!geo){er.textContent='اكتب عنوان التوصيل أو شارك موقعك.';return}
-var L=['السلام عليكم، طلب جديد من متجر '+SHOP(),'','الاسم: '+n,'الجوال: '+t];if(h)L.push('هاتف المنزل: '+h);
+var L=['السلام عليكم، طلب جديد من '+(/^\s*متجر/.test(SHOP())?SHOP():'متجر '+SHOP()),'','الاسم: '+n,'الجوال: '+t];if(h)L.push('هاتف المنزل: '+h);
 L.push('الاستلام: '+(d==='d'?'توصيل':'استلام من المتجر'));if(d==='d'){if(a)L.push('العنوان: '+a);if(geo)L.push('الموقع: https://maps.google.com/?q='+geo)}
 L.push('','الطلب:');var i=0;for(var k in cart){L.push((++i)+'. '+cart[k].n+' × '+cart[k].q)}
 L.push('','طريقة الدفع: تحويل بنكي (سأرسل صورة الإيصال هنا بعد التحويل)');if(o)L.push('ملاحظات: '+o);
