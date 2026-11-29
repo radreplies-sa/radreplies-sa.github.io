@@ -24,8 +24,8 @@ a.innerHTML='<div class="im"'+(p.img?'':' data-img="'+esc(p.ikey||'')+'"')+' sty
 $('.add',a).onclick=function(){var c=cart[p.id]||(cart[p.id]={n:p.name,q:0});c.q++;save();this.textContent='تمت الإضافة';var b=this;setTimeout(function(){b.textContent='أضف للسلة'},1200)};return a}
 function render(list){var pg=$('#pg');if(!pg)return;pg.innerHTML='';list.forEach(function(p){pg.appendChild(card(p))});if(window.imgReady)window.imgReady();var on=$('#tabs button.on');if(on&&on.getAttribute('data-c'))show(on.getAttribute('data-c'))}
 function show(c){document.querySelectorAll('#pg .p').forEach(function(p){p.style.display=(!c||p.getAttribute('data-c')===c)?'':'none'})}
-fetch(SB+'/rest/v1/products?select=id,cat,name,descr,img,ikey&order=created_at.desc,id.desc',{headers:{apikey:K}}).then(function(r){return r.json()}).then(function(l){if(Array.isArray(l)){render(l)}}).catch(function(){});
-fetch(SB+'/rest/v1/settings?select=v&k=eq.bank',{headers:{apikey:K}}).then(function(r){return r.json()}).then(function(l){if(l&&l[0])bank=l[0].v||''}).catch(function(){});
+(window.OTRI_F?OTRI_F('/rest/v1/products?select=id,cat,name,descr,img,ikey&order=created_at.desc,id.desc'):fetch(SB+'/rest/v1/products?select=id,cat,name,descr,img,ikey&order=created_at.desc,id.desc',{headers:{apikey:K}})).then(function(r){return r.json()}).then(function(l){if(Array.isArray(l)){render(l)}}).catch(function(){});
+(window.OTRI_F?OTRI_F('/rest/v1/settings?select=v&k=eq.bank'):fetch(SB+'/rest/v1/settings?select=v&k=eq.bank',{headers:{apikey:K}})).then(function(r){return r.json()}).then(function(l){if(l&&l[0])bank=l[0].v||''}).catch(function(){});
 var ov=document.createElement('div');ov.id='ov';document.body.appendChild(ov);
 function closeCart(){ov.style.display='none'}
 function openCart(){ov.style.display='block';draw()}
