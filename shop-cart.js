@@ -18,7 +18,7 @@ function save(){try{localStorage.setItem('shop_cart',JSON.stringify(cart))}catch
 function count(){var n=0;for(var k in cart)n+=cart[k].q;return n}
 var fb=document.createElement('button');fb.id='cartfab';fb.type='button';document.body.appendChild(fb);fb.onclick=openCart;
 function fab(){var n=count();fb.style.display=n?'block':'none';fb.textContent='سلتي ('+n+')'}
-window.ShopCart={add:function(n){var c=cart[n]||(cart[n]={n:n,q:0});c.q++;save()},open:function(){openCart()}};
+window.ShopCart={setBank:function(b){bank=b||''},add:function(n){var c=cart[n]||(cart[n]={n:n,q:0});c.q++;save()},open:function(){openCart()}};
 var ov=document.createElement('div');ov.id='ov';document.body.appendChild(ov);
 function closeCart(){ov.style.display='none'}
 function openCart(){ov.style.display='block';draw()}
