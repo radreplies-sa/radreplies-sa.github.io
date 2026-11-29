@@ -1,34 +1,59 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>اطلب الآن</title><link rel="stylesheet" href="style.css"></head><body>
-<header><h1 id="shop">المتجر</h1><small>اختر منتجاتك وأرسل طلبك عبر واتساب</small></header>
-<main id="app"></main>
-<script src="common.js"></script>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>متجر تتحكم فيه بنفسك | نموذج من رَدّ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Noto Kufi Arabic",Tahoma,Arial,sans-serif;background:#faf8f4;color:#13213b;line-height:1.8}a{text-decoration:none}
+.hero{padding:56px 20px;text-align:center;color:#fff;background:linear-gradient(135deg,#0f1b33,#1d3560)}
+.tag{display:inline-block;border:1px solid #f2b028;color:#f2b028;padding:3px 16px;border-radius:30px;font-size:14px;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px}.hero p{max-width:600px;margin:0 auto;color:#e3e9f3}
+.w{max-width:1000px;margin:auto;padding:26px 16px}
+.cats,.subs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.cats button{font:inherit;border:1px solid #13213b;background:#fff;color:#13213b;padding:8px 20px;border-radius:30px;font-weight:700;cursor:pointer}
+.cats button.on{background:#13213b;color:#fff}
+.subs button{font:inherit;border:1px solid #c98a10;background:#fff;color:#8a6a1a;padding:4px 16px;border-radius:30px;cursor:pointer;font-size:14px}
+.subs button.on{background:#f2b028;color:#13213b}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:18px}
+.p{background:#fff;border-radius:18px;padding:16px;box-shadow:0 6px 22px rgba(19,33,59,.07);display:flex;flex-direction:column;position:relative}
+.p small{position:absolute;top:10px;right:10px;background:#f2b028;color:#13213b;border-radius:10px;padding:0 10px;font-size:12px;font-weight:800}
+.p .im{height:110px;border-radius:12px;background:#eef1f7;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.p h3{margin:0;font-size:17px}.p .c{color:#8a6a1a;font-size:13px}.p p{margin:4px 0 10px;color:#5a6a85;flex:1;font-size:14px}
+.o{text-align:center;background:#25d366;color:#fff;padding:9px;border-radius:12px;font-weight:700}
+.ft{text-align:center;color:#6b7a94;font-size:13px;padding:22px}
+.fl{position:fixed;bottom:16px;left:16px;background:#25d366;color:#fff;padding:12px 22px;border-radius:40px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#er{display:none;text-align:center;color:#a33}
+</style></head><body>
+<header class="hero"><span class="tag">نموذج</span><h1 id="h">متجر جوالات (نموذج)</h1><p id="d">اختر التصنيف لترى المنتجات. صاحب المتجر يضيف تصنيفاته ومنتجاته بنفسه من جدول.</p><p style="margin-top:14px"><a class="o" id="ct" style="display:inline-block;padding:10px 28px" href="#">تواصل معنا على واتساب</a></p><p id="nb" style="font-size:14px;opacity:.85;margin:6px 0 0">رقم واتساب المتجر: <span dir="ltr" id="nm"></span> (رقم تجريبي: نموذج)</p></header>
+<section class="w"><div class="cats" id="cats"></div><div class="subs" id="subs"></div><div class="g" id="g"></div><div id="er">تعذر قراءة الجدول. تأكد أنه مشارك للقراءة عبر الرابط.</div></section>
+<footer class="ft">صفحة نموذجية من رَدّ. التصنيفات والمنتجات تُقرأ من جدول Google يملكه صاحب المتجر ويعدّله بنفسه.</footer>
+<a class="fl" id="fl" href="#">واتساب</a>
 <script>
-let C=null,cart={};
-const P=v=>v*(C.r>0?C.r:1),CU=()=>C.c;
-try{C=dec(location.hash.replace(/^#c=/,''))}catch(e){}
-const app=document.getElementById('app');
-if(!C||!C.i){app.innerHTML='<div class="card">الرابط غير صحيح. اطلب من البائع رابط المتجر من جديد.</div>'}
-else{document.getElementById('shop').textContent=C.n;document.title=C.n;draw()}
-function draw(){
- let h='';C.i.forEach(p=>{const [id,name,price,st]=p,q=cart[id]||0;
-  h+=`<div class="card row"><div><b>${esc(name)}</b><br><span class="muted">${st<=0?'غير متوفر':'متوفر'}</span></div>
-  <div class="qty"><button onclick="ch('${id}',-1)" aria-label="إنقاص">−</button><b id="q${id}">${q}</b><button onclick="ch('${id}',1)" ${st<=0?'disabled':''} aria-label="زيادة">+</button></div></div>`});
- h+=`<div class="card"><label>اسمك</label><input id="nm" autocomplete="name"><label>رقم جوالك (اختياري)</label><input id="ph" inputmode="tel">
- <label>ملاحظات أو عنوان التوصيل</label><textarea id="nt" rows="2"></textarea></div>
- 
- <button class="alt" style="width:100%;padding:14px" onclick="send()">إرسال الطلب عبر واتساب</button>
- <p class="muted">سيفتح واتساب برسالة جاهزة. يحدد لك البائع السعر وطريقة الدفع في محادثة خاصة بعد التواصل.</p>`;
- app.innerHTML=h;}
-function ch(id,d){const p=C.i.find(x=>x[0]===id);let q=(cart[id]||0)+d;q=Math.max(0,Math.min(q,p[3]>0?p[3]:0));cart[id]=q;document.getElementById('q'+id).textContent=q}
-function total(){return C.i.reduce((s,p)=>s+(cart[p[0]]||0)*p[2],0)}
-
-function send(){
- const items=C.i.filter(p=>cart[p[0]]>0);if(!items.length){alert('اختر منتجاً واحداً على الأقل');return}
- const nm=document.getElementById('nm').value.trim();if(!nm){alert('اكتب اسمك');return}
- const ph=document.getElementById('ph').value.trim(),nt=document.getElementById('nt').value.trim();
- const o={n:nm,p:ph,t:nt,i:items.map(p=>[p[0],cart[p[0]]])};o.u=C.c;o.r=C.r>0?C.r:1;
- let m=`طلب جديد من ${nm}\n`;items.forEach(p=>m+=`- ${p[1]} × ${cart[p[0]]} \n`);
- if(ph)m+=`جوالي: ${ph}\n`;if(nt)m+=`ملاحظات: ${nt}\n`;m+=`\n#ORD:${enc(o)}`;
- const url='https://wa.me/'+(C.ph||'').replace(/\D/g,'')+'?text='+encodeURIComponent(m);
- window.__lastMsg=m;window.open(url,'_blank')}
+var Q=new URLSearchParams(location.search),SID=Q.get('sheet'),WA=(Q.get('wa')||'966500000000').replace(/\D/g,'');
+var DEMO=[
+['آيفون','','هاتف آيفون (نموذج 1)','وصف قصير للمنتج يكتبه صاحب المتجر','','نعم'],
+['آيفون','','هاتف آيفون (نموذج 2)','وصف قصير للمنتج يكتبه صاحب المتجر','','نعم'],
+['سامسونج','','هاتف سامسونج (نموذج 1)','وصف قصير للمنتج يكتبه صاحب المتجر','','نعم'],
+['سامسونج','','هاتف سامسونج (نموذج 2)','وصف قصير للمنتج يكتبه صاحب المتجر','','نعم'],
+['هونر','','هاتف هونر (نموذج)','وصف قصير للمنتج يكتبه صاحب المتجر','','نعم'],
+['الملحقات','أغطية','غطاء حماية (نموذج)','وصف قصير للمنتج','','نعم'],
+['الملحقات','سماعات','سماعة أذن (نموذج)','وصف قصير للمنتج','','نعم'],
+['الملحقات','شواحن','شاحن (نموذج)','وصف قصير للمنتج','','نعم'],
+['شاشات الحماية','','شاشة حماية (نموذج)','وصف قصير للمنتج','','نعم'],
+['الصيانة','شاشات','تغيير شاشة (نموذج)','وصف قصير للخدمة','','نعم']];
+var ALL=[],cat='',sub='';
+function setWA(){var u='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار');document.getElementById('ct').href=u;document.getElementById('fl').href=u;document.getElementById('nm').textContent='+'+WA;if(SID)document.getElementById('nb').style.display='none'}
+setWA();
+function esc(t){var e=document.createElement('div');e.textContent=t;return e.innerHTML}
+function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
+function draw(){var cs=uniq(ALL.map(function(x){return x[0]}));
+document.getElementById('cats').innerHTML='<button class="'+(cat?'':'on')+'" data-c="">الكل</button>'+cs.map(function(c){return '<button class="'+(c===cat?'on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+var ss=uniq(ALL.filter(function(x){return x[0]===cat}).map(function(x){return x[1]}));
+document.getElementById('subs').innerHTML=ss.length?'<button class="'+(sub?'':'on')+'" data-s="">كل '+esc(cat)+'</button>'+ss.map(function(s){return '<button class="'+(s===sub?'on':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join(''):'';
+var h='';ALL.forEach(function(x){if(cat&&x[0]!==cat)return;if(sub&&x[1]!==sub)return;
+var u='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار عن: '+x[2]);
+h+='<div class="p">'+(SID?'':'<small>نموذج</small>')+'<div class="im"><svg width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="#9aa8c4" stroke-width="3"><rect x="4" y="3" width="36" height="54" rx="7"/><path d="M18 50h8"/></svg></div><div class="c">'+esc(x[0])+(x[1]?' / '+esc(x[1]):'')+'</div><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+'</p>'+(x[4]?'<div class="c">السعر: '+esc(x[4])+'</div>':'')+'<a class="o" href="'+u+'">اطلب هذا المنتج</a></div>'});
+document.getElementById('g').innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-c')){cat=b.getAttribute('data-c');sub=''}else if(b.hasAttribute('data-s')){sub=b.getAttribute('data-s')}draw()});
+function ld(sheet,cb){var n='cb'+Math.random().toString(36).slice(2);window[n]=function(r){cb(r.table.rows.map(function(x){return x.c.map(function(c){return c&&c.v!=null?String(c.v):''})}))};
+var s=document.createElement('script');s.src='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:json;responseHandler:'+n+'&headers=1&sheet='+encodeURIComponent(sheet)+'&_='+Date.now();s.onerror=function(){document.getElementById('er').style.display='block'};document.body.appendChild(s)}
+if(!SID){ALL=DEMO;draw()}else{
+ld('الإعدادات',function(r){var m={};r.forEach(function(x){m[x[0]]=x[1]});var nu=(m['رقم الواتساب (بدون + وبدون صفر)']||'').replace(/\D/g,'');if(nu)WA=nu;if(m['اسم النشاط'])document.getElementById('h').textContent=m['اسم النشاط'];if(m['وصف قصير'])document.getElementById('d').textContent=m['وصف قصير'];setWA();
+ld('المنتجات',function(r){ALL=r.filter(function(x){return x[2]&&(x[5]||'').trim()==='نعم'});draw()})})}
 </script></body></html>
