@@ -19,13 +19,13 @@ h1{font-size:clamp(26px,5vw,42px);margin:0 0 8px}.hero p{max-width:600px;margin:
 .ft{text-align:center;color:#6b7a94;font-size:13px;padding:22px}
 .fl{position:fixed;bottom:16px;left:16px;background:#25d366;color:#fff;padding:12px 22px;border-radius:40px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 #er{display:none;text-align:center;color:#a33}
-</style></head><body>
+</style><script src="otri-cfg.js?v=3"></script></head><body>
 <header class="hero"><span class="tag">نموذج</span><h1 id="h">متجر جوالات (نموذج)</h1><p id="d">اختر التصنيف لترى المنتجات. صاحب المتجر يضيف تصنيفاته ومنتجاته بنفسه من جدول.</p><p style="margin-top:14px"><a class="o" id="ct" style="display:inline-block;padding:10px 28px" href="#">تواصل معنا على واتساب</a></p><p id="nb" style="font-size:14px;opacity:.85;margin:6px 0 0">رقم واتساب المتجر: <span dir="ltr" id="nm"></span> (رقم تجريبي: نموذج)</p></header>
 <section class="w"><div class="cats" id="cats"></div><div class="subs" id="subs"></div><div class="g" id="g"></div><div id="er">تعذر قراءة الجدول. تأكد أنه مشارك للقراءة عبر الرابط.</div></section>
 <footer class="ft">صفحة نموذجية من رَدّ. التصنيفات والمنتجات تُقرأ من جدول Google يملكه صاحب المتجر ويعدّله بنفسه.</footer>
 <a class="fl" id="fl" href="#">واتساب</a>
 <script>
-var Q=new URLSearchParams(location.search),SID=Q.get('sheet'),WA=(Q.get('wa')||'966500000000').replace(/\D/g,'');
+var Q=new URLSearchParams(location.search),SH=(Q.get('s')||'').toLowerCase().replace(/[^a-z0-9-]/g,''),SID=Q.get('sheet'),WA=(Q.get('wa')||'966500000000').replace(/\D/g,'');
 var DEMO=[
 ['آيفون','','هاتف آيفون (نموذج 1)','وصف قصير للمنتج يكتبه صاحب المتجر','','نعم'],
 ['آيفون','','هاتف آيفون (نموذج 2)','وصف قصير للمنتج يكتبه صاحب المتجر','','نعم'],
@@ -48,12 +48,24 @@ var ss=uniq(ALL.filter(function(x){return x[0]===cat}).map(function(x){return x[
 document.getElementById('subs').innerHTML=ss.length?'<button class="'+(sub?'':'on')+'" data-s="">كل '+esc(cat)+'</button>'+ss.map(function(s){return '<button class="'+(s===sub?'on':'')+'" data-s="'+esc(s)+'">'+esc(s)+'</button>'}).join(''):'';
 var h='';ALL.forEach(function(x){if(cat&&x[0]!==cat)return;if(sub&&x[1]!==sub)return;
 var u='https://wa.me/'+WA+'?text='+encodeURIComponent('السلام عليكم، أريد الاستفسار عن: '+x[2]);
-h+='<div class="p">'+(SID?'':'<small>نموذج</small>')+'<div class="im"><svg width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="#9aa8c4" stroke-width="3"><rect x="4" y="3" width="36" height="54" rx="7"/><path d="M18 50h8"/></svg></div><div class="c">'+esc(x[0])+(x[1]?' / '+esc(x[1]):'')+'</div><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+'</p>'+(x[4]?'<div class="c">السعر: '+esc(x[4])+'</div>':'')+'<div style="display:flex;gap:8px"><a class="o" href="#" data-add="'+esc(x[2])+'" style="flex:1.4">أضف للسلة</a><a class="o" href="'+u+'" style="flex:1;background:#fff;color:#13213b;border:1px solid #13213b">استفسار</a></div></div>'});
+h+='<div class="p">'+((SID||SH)?'':'<small>نموذج</small>')+((x[6]&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(x[6]))?'<div class="im" style="background:#eef1f7 url('+x[6]+') center/cover no-repeat"></div>':'<div class="im"><svg width="44" height="60" viewBox="0 0 44 60" fill="none" stroke="#9aa8c4" stroke-width="3"><rect x="4" y="3" width="36" height="54" rx="7"/><path d="M18 50h8"/></svg></div>')+'<div class="c">'+esc(x[0])+(x[1]?' / '+esc(x[1]):'')+'</div><h3>'+esc(x[2])+'</h3><p>'+esc(x[3])+'</p>'+(x[4]?'<div class="c">السعر: '+esc(x[4])+'</div>':'')+'<div style="display:flex;gap:8px"><a class="o" href="#" data-add="'+esc(x[2])+'" style="flex:1.4">أضف للسلة</a><a class="o" href="'+u+'" style="flex:1;background:#fff;color:#13213b;border:1px solid #13213b">استفسار</a></div></div>'});
 document.getElementById('g').innerHTML=h}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-c')){cat=b.getAttribute('data-c');sub=''}else if(b.hasAttribute('data-s')){sub=b.getAttribute('data-s')}draw()});
 function ld(sheet,cb){var n='cb'+Math.random().toString(36).slice(2);window[n]=function(r){cb(r.table.rows.map(function(x){return x.c.map(function(c){return c&&c.v!=null?String(c.v):''})}))};
 var s=document.createElement('script');s.src='https://docs.google.com/spreadsheets/d/'+SID+'/gviz/tq?tqx=out:json;responseHandler:'+n+'&headers=1&sheet='+encodeURIComponent(sheet)+'&_='+Date.now();s.onerror=function(){document.getElementById('er').style.display='block'};document.body.appendChild(s)}
-if(!SID){ALL=DEMO;draw()}else{
+/* متجر بإدارة ذاتية: المنتجات من قاعدة المتجر (s=رمز المتجر). صاحب المتجر يضيف ويعدل من زر "دخول صاحب المتجر" */
+function sbf(path,body){var K='sb_publishable_HuFxJfNy0hAxboo5mSqR3Q_GUN29Q7M';var f=window.OTRI_F?function(){return OTRI_F(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}:function(){return fetch('https://xocwwbpmmuymdngbuium.supabase.co'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(body)})};return f().then(function(r){return r.json()})}
+function ownerEntry(){var st=document.createElement('style');st.textContent='#oa{position:fixed;inset:0;z-index:99999;background:#0f1b33;display:none;flex-direction:column}#oa.on{display:flex}#oa .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#13213b;color:#f2b028}#oa .bar button{background:#f2b028;color:#13213b;border:0;border-radius:20px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}#oa iframe{flex:1;border:0;width:100%;background:#0f1b33}#oal{background:none;border:0;color:inherit;opacity:.55;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;margin-right:10px}';document.head.appendChild(st);
+var o=document.createElement('div');o.id='oa';o.innerHTML='<div class="bar"><b>لوحة المتجر</b><button type="button" id="oab">العودة إلى المتجر</button></div>';document.body.appendChild(o);
+function op(){if(!o.querySelector('iframe')){var f=document.createElement('iframe');f.src='shop-admin.html?embed=1&s='+SH;f.title='لوحة المتجر';o.appendChild(f)}o.classList.add('on');document.documentElement.style.overflow='hidden'}
+function cl(){o.classList.remove('on');document.documentElement.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search);location.reload()}
+document.getElementById('oab').onclick=cl;window.addEventListener('message',function(e){if(e.data==='shop-close')cl()});
+var ft=document.querySelector('footer');var b=document.createElement('button');b.type='button';b.id='oal';b.textContent='دخول صاحب المتجر';b.onclick=op;ft.appendChild(b);if(location.hash==='#admin')op()}
+if(SH){document.getElementById('nb').style.display='none';document.querySelector('.tag').style.display='none';document.querySelector('footer').textContent='متجرنا. اطلب عبر واتساب ونرد عليك.';ownerEntry();
+ sbf('/rest/v1/rpc/s_public',{sid:SH}).then(function(r){if(!r||!r.items){document.getElementById('er').textContent='هذا المتجر غير موجود.';document.getElementById('er').style.display='block';return}
+  WA=(r.wa||'').replace(/\D/g,'')||WA;if(r.name){document.getElementById('h').textContent=r.name;document.title=r.name}if(r.descr)document.getElementById('d').textContent=r.descr;setWA();if(window.ShopCart&&r.bank)ShopCart.setBank(r.bank);
+  ALL=r.items.map(function(x){return [x.cat,x.sub||'',x.name,x.descr||'','','نعم',x.img||'']});draw();if(!ALL.length){document.getElementById('g').innerHTML='<p style="text-align:center;color:#6b7a94;grid-column:1/-1">لا توجد منتجات بعد.</p>'}}).catch(function(){document.getElementById('er').textContent='تعذر تحميل المتجر. تأكد من الاتصال وأعد المحاولة.';document.getElementById('er').style.display='block'})}
+else if(!SID){ALL=DEMO;draw()}else{
 ld('الإعدادات',function(r){var m={};r.forEach(function(x){m[x[0]]=x[1]});var nu=(m['رقم الواتساب (بدون + وبدون صفر)']||'').replace(/\D/g,'');if(nu)WA=nu;if(m['اسم النشاط'])document.getElementById('h').textContent=m['اسم النشاط'];if(m['وصف قصير'])document.getElementById('d').textContent=m['وصف قصير'];setWA();
 ld('المنتجات',function(r){ALL=r.filter(function(x){return x[2]&&(x[5]||'').trim()==='نعم'});draw()})})}
-</script><script src="shop-cart.js"></script></body></html>
+</script><script src="shop-cart.js?v=2"></script></body></html>
