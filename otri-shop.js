@@ -14,7 +14,7 @@ var css='.o2{display:flex;gap:8px;margin-top:auto}.o2 button{flex:1;font:inherit
 +'#ov .go{width:100%;margin-top:16px;padding:13px;border:0;border-radius:12px;background:#25d366;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}#ov .sm{font-size:13px;color:#d9c3a0;line-height:1.8;margin:6px 0}#ov .x{float:left;background:transparent;border:0;color:#f6e9d2;font-size:26px;cursor:pointer}#ov .gl{margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid rgba(227,189,116,.6);background:transparent;color:#f6e9d2;font:inherit;font-size:14px;cursor:pointer}#ov .er{color:#ff9a9a;font-size:14px;margin-top:8px}'
 +'@media(max-width:420px){.o2 button,.o2 a{font-size:13px}}';
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-function save(){localStorage.setItem('otri_cart',JSON.stringify(cart));fab()}
+function save(){try{localStorage.setItem('otri_cart',JSON.stringify(cart))}catch(e){}fab()}
 function count(){var n=0;for(var k in cart)n+=cart[k].q;return n}
 var fb=document.createElement('button');fb.id='cartfab';fb.type='button';document.body.appendChild(fb);fb.onclick=openCart;
 function fab(){var n=count();fb.style.display=n?'block':'none';fb.textContent='سلتي ('+n+')'}
