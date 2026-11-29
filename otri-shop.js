@@ -55,3 +55,17 @@ window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(L.join('\n')),'_blan
 cart={};save();ov.innerHTML='<div class="bx"><button class="x" type="button" id="cx">×</button><h3>تم تجهيز طلبك</h3><p class="sm">فتحنا لك واتساب والرسالة جاهزة. اضغط إرسال، ثم أرسل صورة إيصال التحويل في نفس المحادثة.</p></div>';$('#cx').onclick=closeCart}
 fab();
 })();
+
+/* دخول صاحب المتجر: لوحة الإدارة داخل نفس الصفحة، بكلمة مرور المالك */
+(function(){
+var css=document.createElement('style');css.textContent='#oa{position:fixed;inset:0;z-index:99999;background:#150810;display:none;flex-direction:column}#oa.on{display:flex}#oa .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#2a0f1c;color:#e3bd74;font-family:inherit}#oa .bar button{background:#e3bd74;color:#2a0f1c;border:0;border-radius:20px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}#oa iframe{flex:1;border:0;width:100%;background:#150810}#oal{background:none;border:0;color:inherit;opacity:.55;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;margin-right:10px}';
+document.head.appendChild(css);
+var o=document.createElement('div');o.id='oa';o.innerHTML='<div class="bar"><b>لوحة المتجر</b><button type="button" id="oab">العودة إلى المتجر</button></div>';
+document.body.appendChild(o);
+function open_(){if(!o.querySelector('iframe')){var f=document.createElement('iframe');f.src='otri-admin.html?embed=1';f.title='لوحة المتجر';o.appendChild(f)}o.classList.add('on');document.documentElement.style.overflow='hidden'}
+function close_(){o.classList.remove('on');document.documentElement.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname);location.reload()}
+document.getElementById('oab').onclick=close_;
+window.addEventListener('message',function(e){if(e.data==='otri-close')close_()});
+var ft=document.querySelector('footer');if(ft){var b=document.createElement('button');b.type='button';b.id='oal';b.textContent='دخول صاحب المتجر';b.onclick=open_;ft.appendChild(b)}
+if(location.hash==='#admin')open_();
+})();
