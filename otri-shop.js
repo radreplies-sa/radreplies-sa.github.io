@@ -58,7 +58,7 @@ fab();
 
 /* دخول صاحب المتجر: لوحة الإدارة داخل نفس الصفحة، بكلمة مرور المالك */
 (function(){
-var css=document.createElement('style');css.textContent='#oa{position:fixed;inset:0;z-index:99999;background:#150810;display:none;flex-direction:column}#oa.on{display:flex}#oa .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#2a0f1c;color:#e3bd74;font-family:inherit}#oa .bar button{background:#e3bd74;color:#2a0f1c;border:0;border-radius:20px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}#oa iframe{flex:1;border:0;width:100%;background:#150810}#oal{background:none;border:0;color:inherit;opacity:.55;font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;margin-right:10px}';
+var css=document.createElement('style');css.textContent='#oa{position:fixed;inset:0;z-index:99999;background:#150810;display:none;flex-direction:column}#oa.on{display:flex}#oa .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#2a0f1c;color:#e3bd74;font-family:inherit}#oa .bar button{background:#e3bd74;color:#2a0f1c;border:0;border-radius:20px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}#oa iframe{flex:1;border:0;width:100%;background:#150810}#oal,#oah{background:transparent;border:1.5px solid #e3bd74;color:#e3bd74;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border-radius:30px;padding:7px 16px;white-space:nowrap}#oal{display:block;margin:14px auto 0;font-size:15px;padding:10px 22px}#oah{margin-right:auto;margin-left:0;flex:none}#oal:hover,#oah:hover{background:#e3bd74;color:#2a0f1c}';
 document.head.appendChild(css);
 var o=document.createElement('div');o.id='oa';o.innerHTML='<div class="bar"><b>لوحة المتجر</b><button type="button" id="oab">العودة إلى المتجر</button></div>';
 document.body.appendChild(o);
@@ -66,6 +66,6 @@ function open_(){if(!o.querySelector('iframe')){var f=document.createElement('if
 function close_(){o.classList.remove('on');document.documentElement.style.overflow='';if(location.hash==='#admin')history.replaceState(null,'',location.pathname);location.reload()}
 document.getElementById('oab').onclick=close_;
 window.addEventListener('message',function(e){if(e.data==='otri-close')close_()});
-var ft=document.querySelector('footer');if(ft){var b=document.createElement('button');b.type='button';b.id='oal';b.textContent='دخول صاحب المتجر';b.onclick=open_;ft.appendChild(b)}
+var ft=document.querySelector('footer');if(ft){var b=document.createElement('button');b.type='button';b.id='oal';b.textContent='دخول صاحب المتجر / لوحة التحكم';b.onclick=open_;ft.appendChild(b)}var nv=document.querySelector('nav');if(nv){var h=document.createElement('button');h.type='button';h.id='oah';h.textContent='دخول صاحب المتجر';h.onclick=open_;nv.appendChild(h)}
 if(location.hash==='#admin')open_();
 })();
